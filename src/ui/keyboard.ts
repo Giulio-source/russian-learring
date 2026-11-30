@@ -1,6 +1,7 @@
 import { state } from "../state";
 import { $ } from "../util";
 import { chooseIndex, quizNext, sayCurrent } from "./quiz";
+import { closeList } from "./list";
 import { currentScreen } from "./screens";
 
 export function initKeyboard(): void {
@@ -10,6 +11,11 @@ export function initKeyboard(): void {
     if (screen === "summary" && e.key === "Enter") {
       e.preventDefault();
       $("back-menu").click();
+      return;
+    }
+    if (screen === "list" && e.key === "Escape") {
+      e.preventDefault();
+      closeList();
       return;
     }
     const s = state.session;

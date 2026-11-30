@@ -1,7 +1,7 @@
 import type { Screen } from "../types";
 import { $ } from "../util";
 
-const SCREENS: Screen[] = ["load", "menu", "session", "summary"];
+const SCREENS: Screen[] = ["load", "menu", "session", "summary", "list"];
 let current: Screen | null = null;
 
 export function show(screen: Screen): void {

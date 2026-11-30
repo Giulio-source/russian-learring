@@ -1,5 +1,5 @@
 export type Dir = "ru-it" | "it-ru";
-export type Screen = "load" | "menu" | "session" | "summary";
+export type Screen = "load" | "menu" | "session" | "summary" | "list";
 /** Which part of the deck the menu/session works on. */
 export type Section = "words" | "verbs";
 /**

@@ -233,6 +233,47 @@ button.copy:hover:not(:disabled) { border-color: var(--border-strong); }
   font-size: 3rem; font-weight: 700; letter-spacing: -.03em; text-align: center; font-variant-numeric: tabular-nums;
   color: var(--brand-ink);
 }
+/* ---------- List ("Elenco completo") ---------- */
+.topbar button.back { padding-left: 0; }
+input.search {
+  width: 100%; font: 400 1rem var(--font); color: var(--text); /* 16px: no zoom on iOS */
+  padding: 11px 14px; border-radius: var(--radius-sm);
+  border: 1px solid var(--border-strong); background: var(--surface);
+}
+input.search::placeholder { color: var(--muted); }
+input.search:focus-visible { outline: 2px solid var(--brand); outline-offset: 1px; }
+.chips { display: flex; flex-wrap: wrap; gap: 6px; margin: 12px 0 0; }
+.chips button.chip {
+  padding: 5px 11px; border-radius: 999px; font-size: .82rem; background: var(--surface);
+  display: inline-flex; align-items: center; gap: 6px;
+}
+.chips button.chip .n { font-weight: 600; color: var(--muted); font-variant-numeric: tabular-nums; }
+.chips button.chip::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--st, transparent); }
+.chips button.chip:not([class*="st-"])::before { display: none; }
+.chips button.chip.on { background: var(--strong); border-color: var(--strong); color: var(--strong-ink); font-weight: 600; }
+.chips button.chip.on .n { color: inherit; }
+.chips button.chip.on::before { box-shadow: 0 0 0 2px var(--strong-ink); }
+.list-dir { margin: 10px 0 8px; font-size: .78rem; }
+.list-panel { padding: 4px 16px; }
+/* Status colors, the same as the menu counters. */
+.st-new { --st: var(--muted); }
+.st-learning { --st: var(--brand-ink); }
+.st-due { --st: var(--accent-text); }
+.st-learned { --st: var(--good); }
+.entries { list-style: none; padding: 0; margin: 0; }
+.entries li { display: flex; align-items: center; gap: 12px; padding: 11px 0; border-top: 1px solid var(--border); }
+.entries li:first-child { border-top: none; }
+.entries .dot { flex: none; width: 10px; height: 10px; border-radius: 50%; background: var(--st); }
+.entries .txt { flex: 1; min-width: 0; }
+.entries b { font-weight: 600; }
+.entries small { color: var(--muted); font-size: .8rem; }
+.entries .it { color: var(--muted); font-size: .9rem; }
+.entries .tag {
+  display: inline-block; font-size: .7rem; font-weight: 600; color: var(--st);
+  padding: 0 7px; border-radius: 999px; border: 1px solid currentColor; line-height: 1.5; white-space: nowrap;
+}
+.entries button.say { flex: none; padding: 4px 10px; font-size: .85rem; }
+
 .missed { list-style: none; padding: 0; margin: 16px 0 0; }
 .missed li { padding: 12px 0; border-top: 1px solid var(--border); }
 .missed b { font-weight: 600; }

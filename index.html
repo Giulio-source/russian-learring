@@ -58,6 +58,9 @@
         <button class="primary" id="start">Inizia</button>
         <button id="start-all">Ripassa tutto</button>
       </div>
+      <div class="row" style="margin-top:10px">
+        <button id="open-list">📖 Elenco completo</button>
+      </div>
       <p class="hint center" id="menu-hint"></p>
       <p class="hint center hidden" id="verbs-hint">Ogni verbo ha due esercizi: il significato (nella direzione scelta) e la coniugazione al presente, a volte dentro una frase d'esempio.</p>
     </div>
@@ -91,6 +94,25 @@
       <div class="row hidden" id="q-next-row" style="margin-top:12px">
         <button class="primary" id="q-next">Avanti <small>(Invio)</small></button>
       </div>
+    </div>
+  </section>
+
+  <!-- List: everything in the Excel, with status -->
+  <section id="screen-list" class="hidden">
+    <div class="topbar">
+      <button class="link back" id="list-back">← Menu</button>
+      <span id="list-count"></span>
+    </div>
+    <div class="seg seg-section" id="list-section">
+      <button data-v="words">Vocaboli</button>
+      <button data-v="verbs">Verbi</button>
+    </div>
+    <input type="search" class="search" id="list-search" placeholder="Cerca in russo o in italiano…" autocomplete="off" autocorrect="off" spellcheck="false" aria-label="Cerca">
+    <div class="chips" id="list-filters"></div>
+    <p class="hint list-dir" id="list-dir"></p>
+    <div class="panel list-panel">
+      <ul class="entries" id="list-items"></ul>
+      <p class="hint center hidden" id="list-empty" style="margin:8px 0">Nessun risultato.</p>
     </div>
   </section>
 
