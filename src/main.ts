@@ -18,3 +18,11 @@ initList();
 initKeyboard();
 initSpeech();
 void loadDeck();
+
+// PWA: offline copy + "Aggiungi a Home". Only in the published build (not in dev,
+// nor when dist/index.html is opened from disk).
+if (import.meta.env.PROD && "serviceWorker" in navigator && window.isSecureContext && location.protocol.startsWith("http")) {
+  window.addEventListener("load", () => {
+    navigator.serviceWorker.register("./sw.js").catch(() => { /* the app works without it */ });
+  });
+}

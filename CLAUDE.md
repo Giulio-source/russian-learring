@@ -17,6 +17,8 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 **Deploy:** GitHub repo `Giulio-source/russian-learring`; `.github/workflows/pages.yml` runs tests + build on every push to `main` and publishes `dist/` to GitHub Pages (https://giulio-source.github.io/russian-learring/), used mainly from the user's phone. Since everything is inlined, no Vite `base` is needed. Keep the UI usable on touch screens (`@media (hover: none)` rules in styles.css; speech must be started synchronously from the tap for iOS Safari).
 
+**PWA:** installable from Safari/Chrome ("Aggiungi a Home"). `public/` holds `manifest.webmanifest`, `sw.js` and the icons (`icon.svg` → `icon-180/192/512.png`, regenerate with `magick -background none -density 300 public/icon.svg -resize NxN public/icon-N.png`); Vite copies them next to `dist/index.html`, and `base: "./"` in vite.config.ts makes the `/x` links in index.html relative (the site is under `/russian-learring/`). `src/main.ts` registers `./sw.js` only in the production build on a secure http(s) origin. The service worker serves the page **network-first** (4 s timeout, then the cached copy), so every launch with a connection gets the latest deploy — no reinstall, no cache-name bump needed; fonts are cache-first with background refresh. `npm run build` + the "preview" entry in `.claude/launch.json` (`vite preview`, port 4173) is how to test it locally. On iOS the home-screen app has its **own localStorage**, separate from Safari's: progress isn't shared between the two.
+
 `legacy/index.html` is the original pre-TypeScript single-file version, kept for reference.
 
 ## Data format

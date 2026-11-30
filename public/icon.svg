@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <!-- App icon: the Russian flag on deep navy (full-bleed, safe for maskable icons). -->
+  <rect width="512" height="512" fill="#0d1b3e"/>
+  <clipPath id="f"><rect x="106" y="156" width="300" height="200" rx="28"/></clipPath>
+  <g clip-path="url(#f)">
+    <rect x="106" y="156" width="300" height="67" fill="#ffffff"/>
+    <rect x="106" y="223" width="300" height="67" fill="#0039a6"/>
+    <rect x="106" y="290" width="300" height="66" fill="#d52b1e"/>
+  </g>
+</svg>
