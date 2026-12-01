@@ -3,8 +3,9 @@ import { state } from "../state";
 import type { Card, Exercise, Session } from "../types";
 import { $, replayAnim } from "../util";
 import { speak, stopSpeaking } from "../speech";
-import { isVerb, PERSONS_RU, spokenForm } from "../verbs";
+import { isVerb } from "../verbs";
 import { stripStress } from "../stress";
+import { conjTable, verbNote } from "./conj";
 import { setRu, ruNode } from "./ru";
 import { answer, next } from "./session";
 
@@ -103,34 +104,10 @@ function renderFeedback(card: Card, ex: Exercise | null): void {
   }
   setRu(head, card.ru + " — " + card.it + (card.pron ? "  (" + card.pron + ")" : ""));
   fb.append(head);
-  if (card.forms.some(f => f)) {
-    const grid = document.createElement("div");
-    grid.className = "conj";
-    // Two columns: singular (я, ты, он) on the left, plural (мы, вы, они) on the right.
-    for (const i of [0, 3, 1, 4, 2, 5]) {
-      // Each cell is a button: tapping it reads "pronoun + form" (slowly, to hear the stress).
-      const cell = document.createElement("button");
-      cell.type = "button";
-      cell.className = ex?.person === i ? "hl" : "";
-      const spoken = spokenForm(card, i);
-      cell.disabled = !spoken;
-      cell.title = "Ascolta";
-      cell.onclick = () => speak(spoken, true);
-      const p = document.createElement("span");
-      p.textContent = PERSONS_RU[i] ?? "";
-      const f = document.createElement("b");
-      setRu(f, card.forms[i] || "—");
-      cell.append(p, f);
-      grid.append(cell);
-    }
-    fb.append(grid);
-  }
-  if (card.note) {
-    const note = document.createElement("div");
-    note.className = "note";
-    setRu(note, card.note);
-    fb.append(note);
-  }
+  const grid = conjTable(card, ex?.person);
+  if (grid) fb.append(grid);
+  const note = verbNote(card);
+  if (note) fb.append(note);
 }
 
 export function choose(btn: HTMLButtonElement): void {

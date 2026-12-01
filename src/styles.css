@@ -200,8 +200,11 @@ button small { opacity: .65; font-weight: 400; }
   background: var(--surface); border: 1px solid var(--border); color: var(--muted);
 }
 .feedback .pron { margin: 0; color: var(--text); font-weight: 500; }
+/* Cells come in person order (я … они): filled column by column, so singular
+   is on the left and plural on the right; on narrow screens a single column. */
 .conj {
-  display: grid; grid-template-columns: 1fr 1fr; gap: 4px 12px; margin: 12px auto 0;
+  display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: repeat(3, auto); grid-auto-flow: column;
+  gap: 4px 12px; margin: 12px auto 0;
   max-width: 420px; text-align: left;
 }
 .conj button {
@@ -273,6 +276,23 @@ input.search:focus-visible { outline: 2px solid var(--brand); outline-offset: 1p
   padding: 0 7px; border-radius: 999px; border: 1px solid currentColor; line-height: 1.5; white-space: nowrap;
 }
 .entries button.say { flex: none; padding: 4px 10px; font-size: .85rem; }
+/* Verbs: the row opens its conjugation below. */
+.entries li.expandable { flex-wrap: wrap; cursor: pointer; }
+.entries li.expandable .txt { border-radius: 8px; }
+.entries li.expandable .txt:focus-visible { outline: 2px solid var(--brand); outline-offset: 2px; }
+/* Chevron drawn with borders (the ▾ glyph is tiny in Onest): points down, up when open. */
+.entries .chev {
+  display: inline-block; width: 7px; height: 7px; margin: 0 4px 3px 9px; vertical-align: middle;
+  border-right: 2px solid var(--brand-ink); border-bottom: 2px solid var(--brand-ink);
+  transform: rotate(45deg); transition: transform .15s;
+}
+.entries li.open .chev { transform: rotate(-135deg); margin-bottom: -2px; }
+.entries .detail { flex-basis: 100%; padding: 4px 0 4px 22px; cursor: default; }
+.entries .detail .conj { margin: 4px 0 8px; max-width: none; }
+.entries .detail .example { margin: 8px 0; font-size: .9rem; display: flex; align-items: flex-start; gap: 8px; }
+.entries .detail .example button.say { flex: none; padding: 2px 8px; font-size: .75rem; }
+.entries .detail .example .it { display: block; font-size: .85rem; }
+.entries .detail .note { margin-top: 8px; font-size: .85rem; color: var(--muted); }
 
 .missed { list-style: none; padding: 0; margin: 16px 0 0; }
 .missed li { padding: 12px 0; border-top: 1px solid var(--border); }
@@ -284,7 +304,7 @@ input.search:focus-visible { outline: 2px solid var(--brand); outline-offset: 1p
   .prompt.long { font-size: 1.25rem; }
   .stats b { font-size: 1.35rem; }
   .stats span { font-size: .65rem; }
-  .conj { grid-template-columns: 1fr; }
+  .conj { grid-template-columns: 1fr; grid-template-rows: none; grid-auto-flow: row; }
   .langs { display: none; }
 }
 /* Touch devices: keyboard hints are meaningless, and "Avanti" stays reachable at the bottom. */

@@ -1,8 +1,10 @@
 import { countByStatus, filterEntries, listEntries, type ListEntry, type Status, type StatusFilter } from "../list";
 import { speakButton, stopSpeaking } from "../speech";
 import { setPrefs, state } from "../state";
-import type { Section } from "../types";
+import type { Section, Verb } from "../types";
 import { $ } from "../util";
+import { isVerb } from "../verbs";
+import { conjTable, verbNote } from "./conj";
 import { openMenu } from "./menu";
 import { setRu } from "./ru";
 import { show } from "./screens";
@@ -10,6 +12,8 @@ import { show } from "./screens";
 /** Search text and status filter: kept while the app is open, not saved. */
 let query = "";
 let filter: StatusFilter = "all";
+/** Ids of the verbs whose conjugation is open (kept across re-renders). */
+const expanded = new Set<string>();
 
 const FILTERS: StatusFilter[] = ["all", "new", "learning", "due", "learned"];
 /** Chip labels (plural) and row tags (singular), feminine for words, masculine for verbs. */
@@ -49,7 +53,60 @@ function row(e: ListEntry, section: Section): HTMLLIElement {
   txt.append(it);
 
   li.append(dot, txt, speakButton(e.card.ru, false));
+  if (isVerb(e.card)) makeExpandable(li, txt, e.card);
   return li;
+}
+
+/** Verbs: tapping the row shows/hides conjugation, examples and note below it. */
+function makeExpandable(li: HTMLLIElement, txt: HTMLElement, verb: Verb): void {
+  li.classList.add("expandable");
+  txt.tabIndex = 0;
+  txt.setAttribute("role", "button");
+  const chev = document.createElement("span");
+  chev.className = "chev";
+  chev.setAttribute("aria-hidden", "true");
+  txt.firstElementChild?.after(chev);
+
+  let detail: HTMLElement | null = null;
+  const render = (): void => {
+    const open = expanded.has(verb.id);
+    li.classList.toggle("open", open);
+    txt.setAttribute("aria-expanded", String(open));
+    txt.title = open ? "Nascondi coniugazione" : "Mostra coniugazione";
+    if (!open) { detail?.remove(); detail = null; return; }
+    if (detail) return;
+    detail = document.createElement("div");
+    detail.className = "detail";
+    const grid = conjTable(verb);
+    if (grid) detail.append(grid);
+    for (const ex of verb.examples) {
+      const p = document.createElement("p");
+      p.className = "example";
+      const text = document.createElement("span");
+      const ru = document.createElement("span");
+      setRu(ru, ex.ru);
+      const it = document.createElement("span");
+      it.className = "it";
+      it.textContent = ex.it;
+      text.append(ru, it);
+      p.append(speakButton(ex.ru, false), text);
+      detail.append(p);
+    }
+    const note = verbNote(verb);
+    if (note) detail.append(note);
+    li.append(detail);
+  };
+  const toggle = (): void => {
+    if (expanded.has(verb.id)) expanded.delete(verb.id);
+    else expanded.add(verb.id);
+    render();
+  };
+  // The whole row toggles; buttons inside it (🔊, table cells) keep their own action.
+  li.onclick = ev => { if (!(ev.target as Element).closest("button")) toggle(); };
+  txt.onkeydown = ev => {
+    if (ev.key === "Enter" || ev.key === " ") { ev.preventDefault(); toggle(); }
+  };
+  render();
 }
 
 export function renderList(): void {
@@ -60,6 +117,7 @@ export function renderList(): void {
   $("list-dir").textContent = section === "verbs"
     ? "Stato: significato (" + DIR_NAME[prefs.dir] + ") e coniugazione"
     : "Stato in " + DIR_NAME[prefs.dir];
+  $("list-verbs-hint").classList.toggle("hidden", section !== "verbs");
 
   const entries = listEntries(section, cards, verbs, prefs.dir, progress);
   const counts = countByStatus(entries);
