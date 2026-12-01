@@ -13,8 +13,12 @@
 
 import { stripStress } from "./stress";
 
-/** Speech rate for the slow button; below ~0.5 many voices get distorted. */
-export const SLOW_RATE = 0.6;
+/**
+ * Speech rate for the slow button (🐢). 0.6 was barely distinguishable from
+ * normal speed on Apple voices, so it was lowered at the user's request; much
+ * below ~0.35 the voices start to sound distorted.
+ */
+export const SLOW_RATE = 0.4;
 const LANG = "ru-RU";
 
 function synth(): SpeechSynthesis | null {
